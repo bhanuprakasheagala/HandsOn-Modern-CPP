@@ -142,7 +142,7 @@ int main() {
 ### Key Functions
 
 - **`std::streambuf`**: Manages the internal buffer for a stream.
-- **Custom Buffers**: You can create custom buffer classes by inheriting from `std::streambuf`.
+- **`Custom Buffers`**: You can create custom buffer classes by inheriting from `std::streambuf`.
 
 ### Example of a Custom Buffer
 
