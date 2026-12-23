@@ -14,5 +14,14 @@ int main() {
 
     // std::cout << myMap.at("Orange") << std::endl; // Throws std::out_of_range exception
 
+    // Checking key existence
+    if(myMap.find("apple") != myMap.end()) {
+        std::cout << "Key 'apple' exists." << std::endl;
+    }
+
+    // Avoid the following
+    // if(myMap["apple"]){} // Wrong in many cases
+
+
     return 0;
 }
