@@ -31,13 +31,30 @@ bool operator!=(const CustomAllocator<T>&, const CustomAllocator<T>&) {
 
 int main() {
   // Create a vector of integers with a custom allocator
-  std::vector<int, CustomAllocator<int>> vec = {1, 2, 3, 4, 5};
+  std::vector<int, CustomAllocator<int>> vec1 = {1, 2, 3, 4, 5};
 
   // Print the elements of type vector
-  for(const int& val : vec) {
+  for(const int& val : vec1) {
     std::cout << val << " ";
   }
   std::cout << '\n';
+
+  std::vector<int, CustomAllocator<int>> vec2 = {2, 4, 8, 3, 1};
+
+  // Print the elements of type vector
+  for(const int& val : vec2) {
+    std::cout << val << " ";
+  }
+  std::cout << '\n';
+
+  std::cout << "vec1 data: " << static_cast<const void*>(vec1.data()) << '\n';
+  std::cout << "vec2 data: " << static_cast<const void*>(vec2.data()) << '\n';
+  std::cout << std::boolalpha << "Same storage address? " << (vec1.data() == vec2.data()) << '\n';
+
+  std::vector<int, CustomAllocator<int>> vec3 = std::move(vec1);
+  std::cout << "vec3 data: " << static_cast<const void*>(vec3.data()) << '\n';
+  std::cout << "vec1 data after move: " << static_cast<const void*>(vec1.data()) << '\n';
+  std::cout << std::boolalpha << "Same storage address after move? " << (vec3.data() == vec1.data()) << '\n'; 
   
   return 0;
 }
